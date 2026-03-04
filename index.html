@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Confessioni</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top-bar">
+    <div class="logo">✝ Open Your Heart</div>
+    <div class="language-switch">
+        <button onclick="setLanguage('it')">IT</button>
+        <button onclick="setLanguage('en')">EN</button>
+    </div>
+</header>
+<section id="landing" class="landing">
+    <div class="hero">
+        <h1 id="title">Aprite il vostro cuore</h1>
+        <p id="subtitle">Se oggi senti il bisogno di parlare e di aprire il tuo cuore, la Chiesa e sempre vicina per ascoltarti.</p>
+        <div class="audio-box">
+            <p class="audio-label">Ascolta una chiamata di esempio di un fedele</p>
+            <audio id="introAudio" controls>
+                <source src="eng.mp4" type="audio/mpeg">
+            </audio>
+        </div>
+        <button class="primary-btn" onclick="startApp()" id="startBtn">Trova una chiesa vicina</button>
+    </div>
+</section>
+<section id="app" class="app hidden">
+    <div class="card">
+        <h2 id="locTitle">Chiese vicine a te</h2>
+        <ul id="churchList"></ul>
+    </div>
+    <div class="card">
+        <h2 id="timeTitle">Orari di confessione</h2>
+        <div id="confessionTimes"></div>
+    </div>
+    <div class="card">
+        <h2 id="bookTitle">Prenota un appuntamento</h2>
+        <form onsubmit="bookAppointment(event)">
+            <input type="text" placeholder="Nome" required>
+            <input type="date" required>
+            <input type="time" required>
+            <button class="secondary-btn" type="submit">Prenota</button>
+        </form>
+        <p id="confirmation" class="confirmation"></p>
+    </div>
+</section>
+<script src="script.js"></script>
+</body>
+</html>
